@@ -833,6 +833,13 @@ Test across device categories:
 
 Use TRMNL Markup Editor's device preview to test all sizes.
 
+### Automated Visual Regression & Demo Previews
+
+Whenever you modify any layout or shared template (`templates/*.liquid`), **always**:
+
+1. Run `npm test` (`npm run validate && npm run test:visual`) to validate JSON/YAML and diff all 16 rendered layouts (TRMNL OG Landscape/Portrait + TRMNL X Landscape/Portrait × 4 layouts) against the baselines in `assets/demo/`.
+2. If layout changes are intentional and visual diffs are expected, run `npm run render:demo` (`scripts/render-previews.js`) to regenerate all 16 preview PNGs in `assets/demo/`, visually inspect the updated images, and re-run `npm test` before committing.
+
 ## Code Style Guidelines
 
 1. **Use framework utilities exclusively**: Prefer TRMNL classes over custom CSS

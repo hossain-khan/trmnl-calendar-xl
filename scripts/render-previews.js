@@ -2,8 +2,9 @@
 /**
  * Deterministic Liquid + TRMNL Framework preview renderer.
  *
- * Renders all 4 Calendar XL layouts across 3 device profiles:
- *   - TRMNL OG (800x480, 1x)
+ * Renders all 4 Calendar XL layouts across 4 device profiles:
+ *   - TRMNL OG Landscape (800x480, 1x)
+ *   - TRMNL OG Portrait (480x800, 1x)
  *   - TRMNL X Landscape (1040x780 @ 1.8x -> 1872x1404)
  *   - TRMNL X Portrait (780x1040 @ 1.8x -> 1404x1872)
  *
@@ -178,6 +179,14 @@ const DEVICES = [
     height: 480,
     scaleFactor: 1,
     screenClasses: 'screen screen--og_png screen--md screen--density-1x screen--1bit',
+  },
+  {
+    id: 'og-portrait',
+    prefix: 'preview-portrait',
+    width: 480,
+    height: 800,
+    scaleFactor: 1,
+    screenClasses: 'screen screen--og_png screen--md screen--density-1x screen--1bit screen--portrait',
   },
   {
     id: 'trmnl-x-landscape',
