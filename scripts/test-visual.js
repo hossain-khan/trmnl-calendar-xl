@@ -2,7 +2,7 @@
 /**
  * Automated visual regression test for Calendar XL.
  *
- * Re-renders all 12 device/orientation/layout previews into a temporary directory
+ * Re-renders all 16 device/orientation/layout previews into a temporary directory
  * and compares each against the committed baseline in assets/demo/.
  *
  * Usage:
@@ -24,16 +24,16 @@ async function runVisualTests() {
   const tmpDir = fs.mkdtempSync(path.join(os.tmpdir(), 'trmnl-calendar-xl-visual-'));
   let hasFailures = false;
 
+  const expectedFiles = [];
+  for (const device of DEVICES) {
+    for (const layout of LAYOUTS) {
+      expectedFiles.push(`${device.prefix}-${layout.slug}.png`);
+    }
+  }
+
   try {
     console.log(`Rendering current templates to ${tmpDir}...`);
     await renderAllPreviews(tmpDir);
-
-    const expectedFiles = [];
-    for (const device of DEVICES) {
-      for (const layout of LAYOUTS) {
-        expectedFiles.push(`${device.prefix}-${layout.slug}.png`);
-      }
-    }
 
     for (const filename of expectedFiles) {
       const baselinePath = path.join(BASELINE_DIR, filename);
@@ -91,7 +91,7 @@ async function runVisualTests() {
     process.exit(1);
   }
 
-  console.log('\nAll 12 visual regression checks passed.');
+  console.log(`\nAll ${expectedFiles.length} visual regression checks passed.`);
 }
 
 runVisualTests().catch((err) => {
