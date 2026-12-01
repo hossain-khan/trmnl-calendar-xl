@@ -22,12 +22,20 @@
   "scripts": {
     "validate": "npm run validate:json && npm run validate:yaml",
     "validate:json": "node scripts/validate-json.js",
-    "validate:yaml": "yamllint -c .yamllint.yml settings.yml custom-fields.yml"
+    "validate:yaml": "yamllint -c .yamllint.yml settings.yml custom-fields.yml",
+    "render:demo": "node scripts/render-previews.js",
+    "test:visual": "node scripts/test-visual.js",
+    "test": "npm run validate && npm run test:visual"
   },
   "engines": {
     "node": ">=20.0.0"
   },
-  "devDependencies": {},
+  "devDependencies": {
+    "liquidjs": "^10.31.0",
+    "pixelmatch": "^8.0.0",
+    "pngjs": "^7.0.0",
+    "puppeteer-core": "^25.19.0"
+  },
   "files": [
     "templates/",
     "assets/",
