@@ -31,4 +31,4 @@ jobs:
         run: node scripts/validate-json.js
 
       - name: Validate YAML files
-        run: yamllint -c .yamllint.yml settings.yml custom-fields.yml
+        run: yamllint -c .yamllint.yml src/settings.yml custom-fields.yml .trmnlp.yml

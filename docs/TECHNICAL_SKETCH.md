@@ -11,12 +11,12 @@ Calendar XL is Merge-only — there is no backend, API adapter, or pre-derivatio
 - The user selects their Google Calendar instance from the plugin settings dropdown — no hardcoded merge namespace in the templates.
 - The Liquid templates derive NOW, NEXT, and LATER directly from the merged `events` array.
 
-The shared setup lives in [templates/shared.liquid](../templates/shared.liquid) and is included by all layout files:
+The shared setup lives in [src/shared.liquid](../src/shared.liquid) and is included by all layout files:
 
-- [templates/full.liquid](../templates/full.liquid)
-- [templates/half_horizontal.liquid](../templates/half_horizontal.liquid)
-- [templates/half_vertical.liquid](../templates/half_vertical.liquid)
-- [templates/quadrant.liquid](../templates/quadrant.liquid)
+- [src/full.liquid](../src/full.liquid)
+- [src/half_horizontal.liquid](../src/half_horizontal.liquid)
+- [src/half_vertical.liquid](../src/half_vertical.liquid)
+- [src/quadrant.liquid](../src/quadrant.liquid)
 
 ## Merge Data Shape
 

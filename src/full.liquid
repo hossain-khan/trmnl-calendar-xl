@@ -10,18 +10,18 @@
         hidden lg:portrait:block             → lg portrait  (TRMNL X),  fit_height 480
     ============================================================ {% endcomment %}
     {% assign hero_meta = primary_event_time_label %}
-    <div class="bg--black rounded--large p--2 flex flex--col gap--small h--[60cqh]">
+    <div class="bg--black rounded--large p--2 flex flex--col gap--small h--[60cqh] w--full">
 
       {% render "section_label", text: primary_label, meta: hero_meta, inverted: true %}
 
       {% if primary_event != blank %}
-      <span class="value value--xxxlarge text--white text--center block lg:hidden"
+      <span class="value value--xxxlarge text--white text--center w--full block lg:hidden"
             data-value-fit="true"
             data-value-fit-max-height="150">{{ primary_event_display }}</span>
-      <span class="value value--xxxlarge text--white text--center hidden lg:block lg:portrait:hidden"
+      <span class="value value--xxxlarge text--white text--center w--full hidden lg:block lg:portrait:hidden"
             data-value-fit="true"
             data-value-fit-max-height="320">{{ primary_event_display }}</span>
-      <span class="value value--xxxlarge text--white text--center hidden lg:portrait:block"
+      <span class="value value--xxxlarge text--white text--center w--full hidden lg:portrait:block"
             data-value-fit="true"
             data-value-fit-max-height="480">{{ primary_event_display }}</span>
       {% else %}
@@ -43,7 +43,7 @@
 
         {% if display_next_event != blank %}
         <div class="value text--center md:portrait:value--small lg:value--large lg:portrait:value--large" data-clamp="2">{{ next_event_display }}</div>
-        <div class="value text--center value--small md:value--medium lg:value">{{ next_event_time_label }}</div>
+        <div class="value text--center value--small md:value--base lg:value--base">{{ next_event_time_label }}</div>
         {% else %}
         <div class="title title--small">CLEAR</div>
         <div class="description">No timed events after this.</div>
@@ -72,7 +72,7 @@
                 <div class="item">
                   <div class="meta"></div>
                   <div class="content">
-                    <span class="title title--small md:title--medium lg:title--large" data-clamp="1">{% if trmnl.plugin_settings.custom_fields_values.capitalize_text == "false" %}{{ event.summary }}{% else %}{{ event.summary | upcase }}{% endif %}</span>
+                    <span class="title title--small md:title--base lg:title--large" data-clamp="1">{% if trmnl.plugin_settings.custom_fields_values.capitalize_text == "false" %}{{ event.summary }}{% else %}{{ event.summary | upcase }}{% endif %}</span>
                     {% assign event_start_date = event.start_full | date: '%b %-d' | upcase %}
                     {% assign event_end_date = event.end_full | date: '%b %-d' | upcase %}
                     <span class="label label--small lg:label--base lg:label--outline">{{ event_start_date }} – {{ event_end_date }}</span>
@@ -122,7 +122,7 @@
             <div class="item">
               <div class="meta"></div>
               <div class="content">
-                <span class="title title--small md:title--medium lg:title--large" data-clamp="1">{% if trmnl.plugin_settings.custom_fields_values.capitalize_text == "false" %}{{ event.summary }}{% else %}{{ event.summary | upcase }}{% endif %}</span>
+                <span class="title title--small md:title--base lg:title--large" data-clamp="1">{% if trmnl.plugin_settings.custom_fields_values.capitalize_text == "false" %}{{ event.summary }}{% else %}{{ event.summary | upcase }}{% endif %}</span>
                 {% assign event_date_label = event.start_full | date: '%b %-d' | upcase %}
                 <span class="label label--small lg:label--base lg:label--outline">{{ event.start }} · {{ event_date_label }}</span>
               </div>

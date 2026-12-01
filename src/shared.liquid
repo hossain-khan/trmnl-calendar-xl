@@ -254,20 +254,20 @@
 {% if size == 'full' %}
 <div class="flex flex--col flex--center-x flex--center-y gap--medium h--full text--center">
   <div class="value value--large md:value--xlarge lg:value--xxlarge">Calendar</div>
-  <div class="title title--medium">Calendar Connection Required</div>
-  <div class="description md:title md:title--small">
+  <div class="title title--base">Calendar Connection Required</div>
+  <div class="description md:title--small">
     Connect a native google calendar plugin, hide it in your playlist, then update this template with the Google Calendar you want to use.
   </div>
 </div>
 {% elsif size == 'half' %}
 <div class="flex flex--col flex--center-x flex--center-y gap--small h--full text--center">
-  <div class="value value--medium md:value--large">Calendar</div>
-  <div class="title title--small md:title--medium">Calendar Connection Required</div>
+  <div class="value value--base md:value--large">Calendar</div>
+  <div class="title title--small md:title--base">Calendar Connection Required</div>
   <div class="description">Connect a native google calendar plugin, hide it in your playlist, then update this template with the Google Calendar you want to use.</div>
 </div>
 {% elsif size == 'quadrant' %}
 <div class="flex flex--col flex--center-x flex--center-y gap--xsmall h--full text--center">
-  <div class="value value--small md:value--medium">Calendar</div>
+  <div class="value value--small md:value--base">Calendar</div>
   <div class="description">Calendar Connection Required</div>
 </div>
 {% endif %}
@@ -294,10 +294,10 @@
     {% render "shared", template_name: "section_label", text: "NOW", inverted: true %}
 {% endcomment %}
 {% template section_label %}
-<div class="flex flex--row flex--between flex--center-y gap--xsmall">
+<div class="flex flex--row flex--between flex--center-y gap--xsmall w--full">
   <span class="label lg:label--large {% if inverted %}label--filled text--white{% else %}label--underline{% endif %}">{{ text }}</span>
   {% if meta and meta != blank %}
-  <span class="label lg:label--large {% if inverted %}label--filled text--white{% endif %}">{{ meta }}</span>
+  <span class="label lg:label--large {% if inverted %}label--filled text--white{% endif %}" data-clamp="1">{{ meta }}</span>
   {% endif %}
 </div>
 {% endtemplate %}

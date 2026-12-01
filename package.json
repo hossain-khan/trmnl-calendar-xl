@@ -20,12 +20,17 @@
     "url": "https://github.com/hossain-khan/trmnl-calendar-xl/issues"
   },
   "scripts": {
+    "serve": "./bin/trmnlp serve",
+    "build": "./bin/trmnlp build --png",
+    "lint": "./bin/trmnlp lint",
     "validate": "npm run validate:json && npm run validate:yaml",
     "validate:json": "node scripts/validate-json.js",
-    "validate:yaml": "yamllint -c .yamllint.yml settings.yml custom-fields.yml",
+    "validate:yaml": "yamllint -c .yamllint.yml src/settings.yml custom-fields.yml .trmnlp.yml",
     "render:demo": "node scripts/render-previews.js",
     "test:visual": "node scripts/test-visual.js",
-    "test": "npm run validate && npm run test:visual"
+    "test:trmnlp": "./bin/trmnlp test --report report",
+    "test": "npm run validate && npm run test:visual",
+    "push": "./bin/trmnlp push"
   },
   "engines": {
     "node": ">=20.0.0"
@@ -37,10 +42,13 @@
     "puppeteer-core": "^25.19.0"
   },
   "files": [
-    "templates/",
+    "src/",
     "assets/",
-    "settings.yml",
+    "bin/",
+    "tests/",
+    ".trmnlp.yml",
     "custom-fields.yml",
+    "AGENTS.md",
     "README.md",
     "LICENSE"
   ]

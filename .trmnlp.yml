@@ -1,0 +1,19 @@
+# TRMNL Local Preview Configuration (.trmnlp.yml)
+# Local-only dev-server config — not uploaded to TRMNL (`framework_version` lives in src/settings.yml).
+# Docs: https://github.com/usetrmnl/trmnlp
+---
+watch:
+  - .trmnlp.yml
+  - src
+
+# Values of custom fields (defined in src/settings.yml) for local preview:
+custom_fields:
+  capitalize_text: "true"
+  show_all_day_events: "false"
+  demo_mode: "true"
+
+# Override or inject merge variables for local preview (`./bin/trmnlp serve` / `./bin/trmnlp build`):
+variables:
+  trmnl:
+    plugin_settings:
+      instance_name: Calendar XL

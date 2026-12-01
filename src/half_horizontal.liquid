@@ -7,17 +7,20 @@
       LEFT COLUMN — NOW/NEXT hero (col--span-2 ≈ 67% of width)
       Two <span data-value-fit> for TRMNL OG (fit_height 110) and TRMNL X (fit_height 230)
     ============================================================ {% endcomment %}
-    <div class="col--span-2 bg--black rounded--large p--2 flex flex--col gap--small">
+    <div class="col--span-2 bg--black rounded--large p--2 flex flex--col gap--small w--full w--max-full w--min-0">
 
       {% render "section_label", text: primary_label, meta: hero_meta, inverted: true %}
 
       {% if primary_event != blank %}
-      <span class="value value--xxxlarge text--white text--center block lg:hidden"
+      <span class="value value--xxxlarge text--white text--center w--full w--max-full w--min-0 block lg:hidden"
             data-value-fit="true"
             data-value-fit-max-height="110">{{ primary_event_display }}</span>
-      <span class="value value--xxxlarge text--white text--center hidden lg:block"
+      <span class="value value--xxxlarge text--white text--center w--full w--max-full w--min-0 hidden lg:block lg:portrait:hidden"
             data-value-fit="true"
             data-value-fit-max-height="230">{{ primary_event_display }}</span>
+      <span class="value value--xxxlarge text--white text--center w--full w--max-full w--min-0 hidden lg:portrait:block"
+            data-value-fit="true"
+            data-value-fit-max-height="140">{{ primary_event_display }}</span>
       {% else %}
       <div class="value value--xxxlarge text--white">FREE</div>
       <div class="description text--white">Nothing scheduled today</div>
