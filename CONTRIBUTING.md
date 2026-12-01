@@ -22,7 +22,7 @@ Open an issue with:
 ## Development Guidelines
 
 - Use TRMNL framework utilities before adding custom styling.
-- Keep shared logic in [templates/shared.liquid](templates/shared.liquid).
+- Keep shared logic in [src/shared.liquid](src/shared.liquid).
 - Preserve the Now / Next / Later hierarchy from [docs/PRD.md](docs/PRD.md).
 - Keep docs aligned with the current Merge-only architecture.
 - Do not add backend-contract examples unless the repository actually gains a backend.
@@ -49,11 +49,11 @@ Update these when relevant:
 - [README.md](README.md) for architecture and usage changes
 - [GETTING_STARTED.md](GETTING_STARTED.md) for workflow changes
 - [docs/TECHNICAL_SKETCH.md](docs/TECHNICAL_SKETCH.md) for implementation details
-- [.github/copilot-instructions.md](.github/copilot-instructions.md) for project-specific agent guidance
+- [AGENTS.md](AGENTS.md) for project-specific agent guidance and local `trmnlp` / visual regression workflows
 
 ## Questions
 
 - Review [README.md](README.md)
 - Review [GETTING_STARTED.md](GETTING_STARTED.md)
 - Review [docs/TECHNICAL_SKETCH.md](docs/TECHNICAL_SKETCH.md)
-- Review [.github/copilot-instructions.md](.github/copilot-instructions.md)
+- Review [AGENTS.md](AGENTS.md)

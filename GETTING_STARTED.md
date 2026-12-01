@@ -36,10 +36,10 @@ If you want to inspect the raw calendar data without the merge wrapper, use [ass
 
 Test each template against the PRD:
 
-- [templates/full.liquid](templates/full.liquid): NOW dominates, NEXT and LATER support.
-- [templates/half_horizontal.liquid](templates/half_horizontal.liquid): hero on left, NEXT panel on right.
-- [templates/half_vertical.liquid](templates/half_vertical.liquid): hero on top, NEXT panel below.
-- [templates/quadrant.liquid](templates/quadrant.liquid): single full-height NOW/NEXT hero.
+- [src/full.liquid](src/full.liquid): NOW dominates, NEXT and LATER support.
+- [src/half_horizontal.liquid](src/half_horizontal.liquid): hero on left, NEXT panel on right.
+- [src/half_vertical.liquid](src/half_vertical.liquid): hero on top, NEXT panel below.
+- [src/quadrant.liquid](src/quadrant.liquid): single full-height NOW/NEXT hero.
 
 ## 7. Check Edge Cases
 
@@ -124,4 +124,4 @@ portrait:
 - Check [TRMNL Framework Docs](https://trmnl.com/framework)
 - Read [Plugin Guides](https://help.trmnl.com/en/collections/7820559-plugin-guides)
 - Review [Liquid Documentation](https://shopify.github.io/liquid/)
-- Check [.github/copilot-instructions.md](.github/copilot-instructions.md) for project-specific guidance
+- Check [AGENTS.md](AGENTS.md) for project-specific agent guidance and verification workflows

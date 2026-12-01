@@ -18,7 +18,7 @@ const { Liquid, defaultOperators } = require('liquidjs');
 const puppeteer = require('puppeteer-core');
 
 const ROOT_DIR = path.resolve(__dirname, '..');
-const TEMPLATES_DIR = path.join(ROOT_DIR, 'templates');
+const TEMPLATES_DIR = path.join(ROOT_DIR, 'src');
 const DEFAULT_OUT_DIR = path.join(ROOT_DIR, 'assets', 'demo');
 
 // Fixed UTC timestamp for deterministic demo snapshots (Thu, Mar 19 2026 20:08:00 UTC)
