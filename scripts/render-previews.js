@@ -223,8 +223,8 @@ function buildHtmlDocument({ screenClasses, viewClass, mashupClass, renderedMark
 <html lang="en">
 <head>
   <meta charset="utf-8" />
-  <link rel="stylesheet" href="https://trmnl.com/css/latest/plugins.css" />
-  <script src="https://trmnl.com/js/latest/plugins.js"></script>
+  <link rel="stylesheet" href="https://trmnl.com/css/3.4.7/plugins.css" />
+  <script src="https://trmnl.com/js/3.4.7/plugins.js"></script>
   <style>
     html, body {
       margin: 0;
