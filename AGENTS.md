@@ -70,6 +70,14 @@ Renders all 4 layouts in headless Firefox via Selenium WebDriver, runs `tests/pl
 ```
 Generates `_build/*.png` and `_build/*.html` for quick local inspection.
 
+### Step 5: Push to TRMNL Recipe Master (`trmnlp push`)
+`src/settings.yml` is linked to the Calendar XL recipe master (`id: 261373`). **Only push when the user explicitly asks to publish/push**, and only after Steps 1–3 pass:
+```bash
+./bin/trmnlp push
+```
+- Authentication is stored locally via `./bin/trmnlp login` (never commit API keys).
+- Before pushing major `custom_fields` or template changes, you can diff against the live plugin by cloning `261373` into a temporary/scratch directory (`./bin/trmnlp clone <tmp> 261373`) to verify no breaking field renames.
+
 ## 5. Non-Negotiable TRMNL Framework 3.4 Rules
 
 1. **NO Custom CSS or Inline Styles**: Never use `<style>` blocks or inline `style="..."` attributes (only exception: `style="width: X%"` on `.fill` inside `.progress-bar`).
