@@ -14,7 +14,7 @@
 ---
 name: Calendar XL
 description: NOW, NEXT, LATER agenda in XL type
-framework_version: latest
+framework_version: 3.4.7
 strategy: plugin_merge
 refresh_interval: 15
 no_screen_padding: 'no'
