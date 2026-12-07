@@ -12,6 +12,7 @@
 # - Local Dev CLI (trmnlp): https://github.com/usetrmnl/trmnlp
 # ============================================================================
 ---
+id: 261373
 name: Calendar XL
 description: NOW, NEXT, LATER agenda in XL type
 framework_version: 3.4.7
