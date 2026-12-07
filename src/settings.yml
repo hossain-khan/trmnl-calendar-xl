@@ -1,66 +1,67 @@
+# ============================================================================
+# TRMNL Private Plugin Configuration (src/settings.yml)
+# ============================================================================
+# Changes to this file will be overwritten by `trmnlp pull`.
+#
+# Official References:
+# - Private Plugins:        https://help.trmnl.com/en/articles/9510536-private-plugins
+# - Plugin Strategies:      https://help.trmnl.com/en/articles/17434705-plugin-strategies
+# - Import/Export Spec:     https://help.trmnl.com/en/articles/10542599-importing-and-exporting-private-plugins
+# - Custom Form Builder:    https://help.trmnl.com/en/articles/10513740-custom-plugin-form-builder
+# - Recipe Best Practices:  https://help.trmnl.com/en/articles/11395668-recipe-best-practices
+# - Local Dev CLI (trmnlp): https://github.com/usetrmnl/trmnlp
+# ============================================================================
 ---
-strategy: plugin_merge
-no_screen_padding: 'no'
-dark_mode: 'no'
-static_data: ''
-polling_verb: get
-framework_version: 3.4.7
-serverless_language: ''
-refresh_interval_floor:
-polling_url: ''
-polling_headers:
-polling_body:
 id: 261373
-oauth_enabled: 'false'
-oauth_pkce_enabled: 'no'
-oauth_authorize_url: ''
-oauth_token_url: ''
-oauth_scopes: ''
-oauth_scope_separator: ''
-oauth_refresh_url: ''
-oauth_auth_params: ''
-oauth_token_site: ''
-oauth_token_request_auth_method: ''
-oauth_body_format: ''
-oauth_token_response_metadata: ''
-oauth_authorization_method: ''
-oauth_refresh_params: ''
-oauth_token_field_name: ''
-oauth_expiry_field_name: ''
-oauth_expiry_strategy: ''
-oauth_fixed_expiry_ms: ''
-custom_fields:
-- keyname: author_info
-  field_type: author_bio
-  name: About Calendar XL
-  category: calendar,productivity
-  github_url: https://github.com/hossain-khan/trmnl-calendar-xl
-  email_address: trmnl@hossain.dev
-  description: Same calendar you know, now in XL - big enough to read from your desk, the couch, or across the room. See what's happening NOW, what's up NEXT, and a peek at what's LATER. No squinting required. <br><br> Requires a native Google Calendar plugin connected and added to your playlist for fresh data. Works best with a 15-minute refresh interval.
-- keyname: calendar_source
-  field_type: plugin_instance_select
-  name: Calendar Source
-  plugin_keyname: google_calendar
-  description: Choose the Google Calendar that provides your primary calendar events.
-  help_text: Add a <b>Google Calendar</b> plugin to a playlist first (you can hide it to save a screen slot). It will then appear here.
-- keyname: capitalize_text
-  field_type: boolean
-  name: Capitalize Event Text
-  description: Display event names in ALL CAPS
-  optional: true
-  default: false
-- keyname: show_all_day_events
-  field_type: boolean
-  name: Show All-Day Events
-  description: When enabled, displays active all-day events (trips, holidays, birthdays) in a dedicated section. When disabled, shows more future timed events from your calendar.
-  optional: true
-  default: false
-- keyname: demo_mode
-  field_type: boolean
-  name: Demo Mode
-  description: Shows sample events instead of your real calendar. <b>ON</b> by default.<br>Turn <b>OFF</b> once your calendar is connected.
-  optional: true
-  default: true
 name: Calendar XL
 description: NOW, NEXT, LATER agenda in XL type
+framework_version: 3.4.7
+strategy: plugin_merge
 refresh_interval: 15
+no_screen_padding: 'no'
+dark_mode: 'no'
+
+custom_fields:
+  - keyname: author_info
+    field_type: author_bio
+    name: About Calendar XL
+    category: calendar,productivity
+    github_url: https://github.com/hossain-khan/trmnl-calendar-xl
+    email_address: trmnl@hossain.dev
+    description: >-
+      Same calendar you know, now in XL - big enough to read from your desk,
+      the couch, or across the room. See what's happening NOW, what's up NEXT,
+      and a peek at what's LATER. No squinting required.
+      <br><br>
+      Requires a native Google Calendar plugin connected and added to your playlist for fresh data. Works best with a 15-minute refresh interval.
+
+  - keyname: calendar_source
+    field_type: plugin_instance_select
+    name: Calendar Source
+    plugin_keyname: google_calendar
+    description: Choose the Google Calendar that provides your primary calendar events.
+    help_text: "Add a <b>Google Calendar</b> plugin to a playlist first (you can hide it to save a screen slot). It will then appear here."
+
+  - keyname: capitalize_text
+    field_type: boolean
+    name: Capitalize Event Text
+    description: Display event names in ALL CAPS
+    optional: true
+    default: false
+
+  - keyname: show_all_day_events
+    field_type: boolean
+    name: Show All-Day Events
+    description: >-
+      When enabled, displays active all-day events (trips, holidays, birthdays)
+      in a dedicated section. When disabled, shows more future timed events
+      from your calendar.
+    optional: true
+    default: false
+
+  - keyname: demo_mode
+    field_type: boolean
+    name: Demo Mode
+    description: "Shows sample events instead of your real calendar. <b>ON</b> by default.<br>Turn <b>OFF</b> once your calendar is connected."
+    optional: true
+    default: true

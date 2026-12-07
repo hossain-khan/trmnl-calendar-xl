@@ -77,6 +77,7 @@ Generates `_build/*.png` and `_build/*.html` for quick local inspection.
 ```
 - Authentication is stored locally via `./bin/trmnlp login` (never commit API keys).
 - Before pushing major `custom_fields` or template changes, you can diff against the live plugin by cloning `261373` into a temporary/scratch directory (`./bin/trmnlp clone <tmp> 261373`) to verify no breaking field renames.
+- Note: `trmnlp push` rewrites `src/settings.yml` with the server's YAML formatting (which can violate `.yamllint.yml` line-length/indentation rules); run `npm run validate` afterwards and restore clean formatting if committing.
 
 ## 5. Non-Negotiable TRMNL Framework 3.4 Rules
 
