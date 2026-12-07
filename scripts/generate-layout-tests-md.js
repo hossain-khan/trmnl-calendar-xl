@@ -11,8 +11,10 @@ const fs = require('fs');
 const path = require('path');
 
 const ROOT_DIR = path.resolve(__dirname, '..');
-const REPORT_PATH = path.join(ROOT_DIR, 'report', 'report.json');
+const REPORT_DIR = path.join(ROOT_DIR, 'report');
+const REPORT_PATH = path.join(REPORT_DIR, 'report.json');
 const OUT_PATH = path.join(ROOT_DIR, 'tests', 'LAYOUT_TESTS.md');
+const IMAGES_OUT_DIR = path.join(ROOT_DIR, 'tests', 'images');
 
 if (!fs.existsSync(REPORT_PATH)) {
   console.error('Missing report/report.json. Run `./bin/trmnlp test --report report` first.');
@@ -119,7 +121,21 @@ function firstLine(msg) {
     .replace(/\|/g, '\\|');
 }
 
-function renderMatrixTable(items) {
+// Recreate tests/images/ so stale screenshots are never left behind
+fs.rmSync(IMAGES_OUT_DIR, { recursive: true, force: true });
+fs.mkdirSync(IMAGES_OUT_DIR, { recursive: true });
+
+let copiedCount = 0;
+
+function copyScreenshot(srcRelPath, targetFileName) {
+  const srcAbs = path.join(REPORT_DIR, srcRelPath);
+  const destAbs = path.join(IMAGES_OUT_DIR, targetFileName);
+  fs.copyFileSync(srcAbs, destAbs);
+  copiedCount += 1;
+  return `images/${targetFileName}`;
+}
+
+function renderMatrixTable(items, prefix) {
   const rows = [];
   const devices = [...new Set(items.map((i) => i.device))];
   const orientations = ['landscape', 'portrait'];
@@ -135,7 +151,11 @@ function renderMatrixTable(items) {
         );
         if (!item) return '—';
         const badge = item.status === 'passed' ? 'PASS' : '**FAIL**';
-        return `${badge}<br>![${device} ${orientation} ${view}](../report/${item.image})`;
+        const relImg = copyScreenshot(
+          item.image,
+          `${prefix}-${device}-${orientation}-${view}.png`
+        );
+        return `${badge}<br>![${device} ${orientation} ${view}](${relImg})`;
       });
       const devLabel = DEVICE_LABELS[device] || device;
       rows.push(`| **${devLabel}**<br>${orientation} | ${cells.join(' | ')} |`);
@@ -151,7 +171,7 @@ lines.push(
   '> Auto-generated from `report/report.json` via `node scripts/generate-layout-tests-md.js` after running `./bin/trmnlp test --report report`.'
 );
 lines.push(
-  '> Note: `report/` is gitignored — re-run `./bin/trmnlp test --report report && node scripts/generate-layout-tests-md.js` locally to refresh screenshots.'
+  '> Screenshots are copied into `tests/images/` so they render directly on GitHub.'
 );
 lines.push('');
 lines.push('## Summary');
@@ -197,7 +217,7 @@ for (const [name, items] of scenarioGroups.entries()) {
     lines.push(meta.desc);
     lines.push('');
   }
-  lines.push(renderMatrixTable(items));
+  lines.push(renderMatrixTable(items, name));
   lines.push('');
 }
 
@@ -209,9 +229,11 @@ if (matrixItems.length > 0) {
   lines.push('');
   lines.push('Default built-in demo data across small (`amazon_kindle_2024`), medium (`og_png`), and large (`v2`) devices.');
   lines.push('');
-  lines.push(renderMatrixTable(matrixItems));
+  lines.push(renderMatrixTable(matrixItems, 'demo_mode'));
   lines.push('');
 }
 
 fs.writeFileSync(OUT_PATH, `${lines.join('\n')}\n`, 'utf8');
-console.log(`Generated ${path.relative(ROOT_DIR, OUT_PATH)} (${examples.length} examples: ${passed.length} passed, ${failed.length} failed)`);
+console.log(
+  `Generated ${path.relative(ROOT_DIR, OUT_PATH)} and copied ${copiedCount} images to ${path.relative(ROOT_DIR, IMAGES_OUT_DIR)} (${examples.length} examples: ${passed.length} passed, ${failed.length} failed)`
+);
