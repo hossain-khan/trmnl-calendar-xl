@@ -137,6 +137,48 @@ RSpec.describe 'Calendar XL' do
     end
   end
 
+  # Helper to build a calendar event hash relative to `now` (in seconds).
+  def make_event(summary:, start_offset:, end_offset:, all_day: false, calname: 'Work Calendar', time_format: 'am/pm')
+    if all_day
+      s = now + start_offset
+      e = now + end_offset
+      {
+        'summary' => summary,
+        'all_day' => true,
+        'status' => 'confirmed',
+        'calname' => calname,
+        'start' => s.strftime('%Y-%m-%d'),
+        'end' => e.strftime('%Y-%m-%d'),
+        'start_full' => s.strftime('%Y-%m-%d'),
+        'end_full' => e.strftime('%Y-%m-%d'),
+        'date_time' => s.strftime('%Y-%m-%d')
+      }
+    else
+      s = now + start_offset
+      e = now + end_offset
+      fmt = time_format == 'am/pm' ? '%-I:%M %p' : '%H:%M'
+      {
+        'summary' => summary,
+        'all_day' => false,
+        'status' => 'confirmed',
+        'calname' => calname,
+        'start' => s.strftime(fmt),
+        'end' => e.strftime(fmt),
+        'start_full' => s.iso8601,
+        'end_full' => e.iso8601,
+        'date_time' => s.iso8601
+      }
+    end
+  end
+
+  def make_calendar(events, time_format: 'am/pm')
+    {
+      'events' => events,
+      'time_format' => time_format,
+      'today_in_tz' => now.strftime('%Y-%m-%d')
+    }
+  end
+
   context 'across devices and orientations' do
     %w[amazon_kindle_2024 og_png v2].each do |device|
       %w[landscape portrait].each do |orientation|
@@ -152,6 +194,119 @@ RSpec.describe 'Calendar XL' do
             expect(screen).to have_no_cut_text
             expect(screen).to have_no_overflow
             expect(screen).to have_no_problems
+          end
+        end
+      end
+    end
+  end
+
+  context 'data variation scenarios' do
+    let(:base_fields) { custom_fields.merge('demo_mode' => 'false') }
+
+    let(:scenarios) do
+      {
+        'short_titles' => {
+          calendar: make_calendar([
+            make_event(summary: '1:1', start_offset: -900, end_offset: 1800),
+            make_event(summary: 'Sync', start_offset: 3600, end_offset: 5400),
+            make_event(summary: 'Gym', start_offset: 7200, end_offset: 10_800),
+            make_event(summary: 'Call', start_offset: 14_400, end_offset: 16_200)
+          ]),
+          fields: base_fields,
+          expected_text: '1:1'
+        },
+        'long_titles' => {
+          calendar: make_calendar([
+            make_event(
+              summary: 'Quarterly Cross-Functional Architecture & Platform Roadmap Review With External Partners',
+              start_offset: -1200,
+              end_offset: 2400
+            ),
+            make_event(
+              summary: 'Deep-Dive Technical Postmortem and Incident Prevention Planning Session',
+              start_offset: 3600,
+              end_offset: 7200
+            ),
+            make_event(
+              summary: 'Annual Engineering Leadership Offsite Preparation & Budget Alignment',
+              start_offset: 10_800,
+              end_offset: 14_400
+            ),
+            make_event(
+              summary: 'Customer Advisory Board Feedback Synthesis and Product Prioritization',
+              start_offset: 18_000,
+              end_offset: 21_600
+            )
+          ]),
+          fields: base_fields,
+          expected_text: 'QUARTERLY'
+        },
+        'no_upcoming_events' => {
+          calendar: make_calendar([
+            make_event(summary: 'Morning Standup', start_offset: -10_800, end_offset: -7200)
+          ]),
+          fields: base_fields,
+          expected_text: 'FREE'
+        },
+        'free_now_upcoming' => {
+          calendar: make_calendar([
+            make_event(summary: 'Product Review', start_offset: 3600, end_offset: 7200),
+            make_event(summary: 'Design Critique', start_offset: 10_800, end_offset: 14_400),
+            make_event(summary: 'Sprint Retro', start_offset: 18_000, end_offset: 21_600)
+          ]),
+          fields: base_fields,
+          expected_text: 'PRODUCT REVIEW'
+        },
+        'concurrent_events' => {
+          calendar: make_calendar([
+            make_event(summary: 'Architecture Review', start_offset: -1200, end_offset: 2400),
+            make_event(summary: 'Hiring Debrief', start_offset: -600, end_offset: 1800),
+            make_event(summary: 'Client Check-In', start_offset: 0, end_offset: 3600),
+            make_event(summary: 'Release Triage', start_offset: 7200, end_offset: 10_800)
+          ]),
+          fields: base_fields,
+          expected_text: 'ARCHITECTURE REVIEW'
+        },
+        'all_day_events' => {
+          calendar: make_calendar([
+            make_event(summary: 'Team Standup', start_offset: -1200, end_offset: 2400),
+            make_event(summary: 'Design Review', start_offset: 3600, end_offset: 7200),
+            make_event(summary: 'Spring Break', start_offset: 0, end_offset: 259_200, all_day: true, calname: 'Personal'),
+            make_event(summary: 'Company All-Hands Day', start_offset: 86_400, end_offset: 172_800, all_day: true)
+          ]),
+          fields: base_fields.merge('show_all_day_events' => 'true'),
+          expected_text: 'TEAM STANDUP'
+        },
+        'twenty_four_hour_future' => {
+          calendar: make_calendar([
+            make_event(summary: 'Deep Work Block', start_offset: 90_000, end_offset: 97_200, time_format: '24h'),
+            make_event(summary: 'Dentist Appointment', start_offset: 176_400, end_offset: 180_000, time_format: '24h'),
+            make_event(summary: 'Flight to Toronto', start_offset: 262_800, end_offset: 273_600, time_format: '24h')
+          ], time_format: '24h'),
+          fields: base_fields.merge('capitalize_text' => 'false'),
+          expected_text: 'Deep Work Block'
+        }
+      }
+    end
+
+    %w[short_titles long_titles no_upcoming_events free_now_upcoming concurrent_events all_day_events twenty_four_hour_future].each do |scenario_name|
+      %w[og_png v2].each do |device|
+        %w[landscape portrait].each do |orientation|
+          %w[full half_horizontal half_vertical quadrant].each do |view|
+            it "renders [#{scenario_name}] on #{device} (#{orientation}, #{view})" do
+              cfg = scenarios.fetch(scenario_name)
+              screen = trmnl.render(
+                view:,
+                device:,
+                orientation:,
+                variables: { 'calendar_source' => cfg[:calendar] },
+                custom_fields: cfg[:fields]
+              )
+              expect(screen).to have_text(cfg[:expected_text])
+              expect(screen).to have_no_cut_text
+              expect(screen).to have_no_overflow
+              expect(screen).to have_no_problems
+            end
           end
         end
       end
