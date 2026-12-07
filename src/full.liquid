@@ -1,6 +1,6 @@
 <div class="layout">
   {% if calendar != blank and events != blank %}
-  <div class="flex flex--col gap--medium h--full">
+  <div class="flex flex--col gap--medium h--full w--full w--max-full w--min-0">
 
     {% comment %} ============================================================
       HERO PANEL — NOW or NEXT (inverted, top 60% of layout height)
@@ -10,22 +10,23 @@
         hidden lg:portrait:block             → lg portrait  (TRMNL X),  fit_height 480
     ============================================================ {% endcomment %}
     {% assign hero_meta = primary_event_time_label %}
-    <div class="bg--black rounded--large p--2 flex flex--col gap--small h--[60cqh] w--full">
+    <div class="bg--black rounded--large p--2 flex flex--col gap--small h--[60cqh] w--full w--max-full w--min-0">
 
       {% render "section_label", text: primary_label, meta: hero_meta, inverted: true %}
 
       {% if primary_event != blank %}
-      <span class="value value--xxxlarge text--white text--center w--full block lg:hidden"
+      <span class="value {{ hero_size_full }} text--white text--center w--full w--max-full w--min-0 block lg:hidden"
             data-value-fit="true"
             data-value-fit-max-height="150">{{ primary_event_display }}</span>
-      <span class="value value--xxxlarge text--white text--center w--full hidden lg:block lg:portrait:hidden"
+      <span class="value {{ hero_size_full }} text--white text--center w--full w--max-full w--min-0 hidden lg:block lg:portrait:hidden"
             data-value-fit="true"
             data-value-fit-max-height="320">{{ primary_event_display }}</span>
-      <span class="value value--xxxlarge text--white text--center w--full hidden lg:portrait:block"
+      <span class="value {{ hero_size_full }} text--white text--center w--full w--max-full w--min-0 hidden lg:portrait:block"
             data-value-fit="true"
-            data-value-fit-max-height="480">{{ primary_event_display }}</span>
+            data-value-fit-max-height="420">{{ primary_event_display }}</span>
       {% else %}
-      <div class="value value--xxxlarge text--white">FREE</div>
+      <span class="value value--xxlarge md:value--xxxlarge text--white text--center w--full w--max-full w--min-0"
+            data-value-fit="true">FREE</span>
       <div class="title title--small text--white">No events today</div>
       {% endif %}
 
@@ -34,16 +35,16 @@
     {% comment %} ============================================================
       BOTTOM ROW — NEXT (left) + LATER (right), grows to fill remaining space
     ============================================================ {% endcomment %}
-    <div class="grid grid--cols-2 gap--medium grow">
+    <div class="grid grid--cols-2 gap--medium grow w--full w--max-full w--min-0">
 
       {% comment %} --- NEXT panel --- {% endcomment %}
-      <div class="outline rounded--large p--2 flex flex--col gap--small">
+      <div class="outline rounded--large p--2 flex flex--col gap--small w--min-0">
 
         {% render "section_label", text: "NEXT", inverted: true %}
 
         {% if display_next_event != blank %}
-        <div class="value text--center md:portrait:value--small lg:value--large lg:portrait:value--large" data-clamp="2">{{ next_event_display }}</div>
-        <div class="value text--center value--small md:value--base lg:value--base">{{ next_event_time_label }}</div>
+        <div class="value text--center value--small md:value--base md:portrait:value--small lg:value--large lg:portrait:value--base w--full w--max-full" data-clamp="2">{{ next_event_display }}</div>
+        <div class="value text--center value--small md:value--base lg:value--base w--full w--max-full">{{ next_event_time_label }}</div>
         {% else %}
         <div class="title title--small">CLEAR</div>
         <div class="description">No timed events after this.</div>
@@ -52,7 +53,7 @@
       </div>
 
       {% comment %} --- LATER panel (or ALL DAY EVENTS if enabled and active) --- {% endcomment %}
-      <div class="outline rounded--large p--2 flex flex--col gap--small">
+      <div class="outline rounded--large p--2 flex flex--col gap--small w--min-0">
 
         {% if should_show_all_day %}
         {% render "section_label", text: "ALL DAY EVENTS", inverted: true %}

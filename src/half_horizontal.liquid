@@ -1,28 +1,29 @@
 <div class="layout">
   {% if calendar != blank and events != blank %}
   {% assign hero_meta = primary_event_time_label %}
-  <div class="grid grid--cols-3 gap--small h--full">
+  <div class="grid grid--cols-3 gap--small h--full w--full w--max-full w--min-0">
 
     {% comment %} ============================================================
       LEFT COLUMN — NOW/NEXT hero (col--span-2 ≈ 67% of width)
-      Two <span data-value-fit> for TRMNL OG (fit_height 110) and TRMNL X (fit_height 230)
+      Three <span data-value-fit> for TRMNL OG (fit_height 110), TRMNL X landscape (230), and TRMNL X portrait (140)
     ============================================================ {% endcomment %}
     <div class="col--span-2 bg--black rounded--large p--2 flex flex--col gap--small w--full w--max-full w--min-0">
 
       {% render "section_label", text: primary_label, meta: hero_meta, inverted: true %}
 
       {% if primary_event != blank %}
-      <span class="value value--xxxlarge text--white text--center w--full w--max-full w--min-0 block lg:hidden"
+      <span class="value {{ hero_size_half_h }} text--white text--center w--full w--max-full w--min-0 block lg:hidden"
             data-value-fit="true"
             data-value-fit-max-height="110">{{ primary_event_display }}</span>
-      <span class="value value--xxxlarge text--white text--center w--full w--max-full w--min-0 hidden lg:block lg:portrait:hidden"
+      <span class="value {{ hero_size_half_h }} text--white text--center w--full w--max-full w--min-0 hidden lg:block lg:portrait:hidden"
             data-value-fit="true"
             data-value-fit-max-height="230">{{ primary_event_display }}</span>
-      <span class="value value--xxxlarge text--white text--center w--full w--max-full w--min-0 hidden lg:portrait:block"
+      <span class="value {{ hero_size_half_h }} text--white text--center w--full w--max-full w--min-0 hidden lg:portrait:block"
             data-value-fit="true"
             data-value-fit-max-height="140">{{ primary_event_display }}</span>
       {% else %}
-      <div class="value value--xxxlarge text--white">FREE</div>
+      <span class="value value--xlarge md:value--xxlarge md:portrait:value--base lg:value--xxxlarge lg:portrait:value--xxlarge text--white text--center w--full w--max-full w--min-0"
+            data-value-fit="true">FREE</span>
       <div class="description text--white">Nothing scheduled today</div>
       {% endif %}
 
@@ -31,15 +32,15 @@
     {% comment %} ============================================================
       RIGHT COLUMN — NEXT (1 of 3 cols ≈ 33% of width)
     ============================================================ {% endcomment %}
-    <div class="flex flex--col gap--small h--full">
+    <div class="flex flex--col gap--small h--full w--min-0">
 
-      <div class="outline rounded--large p--2 flex flex--col gap--xsmall grow">
+      <div class="outline rounded--large p--2 flex flex--col gap--xsmall grow w--min-0">
 
         {% render "section_label", text: "NEXT", inverted: false %}
 
         {% if display_next_event != blank %}
-        <div class="value text--center value--xsmall md:value--small lg:value--large" data-clamp="3">{{ next_event_display }}</div>
-        <div class="value text--center value--xsmall md:value--small">{{ next_event_time_label }}</div>
+        <div class="value text--center value--xxsmall md:value--xsmall portrait:value--xxsmall lg:value--base lg:portrait:value--small w--full w--max-full" data-clamp="2">{{ next_event_display }}</div>
+        <div class="value text--center value--xxsmall md:value--xsmall lg:value--xsmall lg:portrait:value--xxsmall w--full w--max-full">{{ next_event_time_label }}</div>
         {% else %}
         <div class="title title--small">CLEAR</div>
         {% endif %}
