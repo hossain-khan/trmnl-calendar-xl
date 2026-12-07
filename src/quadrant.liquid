@@ -11,20 +11,21 @@
     {% render "section_label", text: primary_label, meta: hero_meta, inverted: true %}
 
     {% if primary_event != blank %}
-    <span class="value value--xxxlarge text--white text--center w--full w--max-full w--min-0 block portrait:hidden lg:hidden"
+    <span class="value {{ hero_size_narrow }} text--white text--center w--full w--max-full w--min-0 block portrait:hidden lg:hidden"
           data-value-fit="true"
           data-value-fit-max-height="100">{{ primary_event_display }}</span>
-    <span class="value value--xxxlarge text--white text--center w--full w--max-full w--min-0 hidden portrait:block lg:hidden lg:portrait:hidden"
+    <span class="value {{ hero_size_narrow }} text--white text--center w--full w--max-full w--min-0 hidden portrait:block lg:hidden lg:portrait:hidden"
           data-value-fit="true"
           data-value-fit-max-height="70">{{ primary_event_display }}</span>
-    <span class="value value--xxxlarge text--white text--center w--full w--max-full w--min-0 hidden lg:block lg:portrait:hidden"
+    <span class="value {{ hero_size_narrow }} text--white text--center w--full w--max-full w--min-0 hidden lg:block lg:portrait:hidden"
           data-value-fit="true"
           data-value-fit-max-height="190">{{ primary_event_display }}</span>
-    <span class="value value--xxxlarge text--white text--center w--full w--max-full w--min-0 hidden lg:portrait:block"
+    <span class="value {{ hero_size_narrow }} text--white text--center w--full w--max-full w--min-0 hidden lg:portrait:block"
           data-value-fit="true"
           data-value-fit-max-height="140">{{ primary_event_display }}</span>
     {% else %}
-    <div class="value value--xxxlarge text--white">FREE</div>
+    <span class="value value--xlarge md:value--xxlarge md:portrait:value--base lg:value--xxxlarge lg:portrait:value--xxlarge text--white text--center w--full w--max-full w--min-0"
+          data-value-fit="true">FREE</span>
     {% endif %}
 
   </div>

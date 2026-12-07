@@ -195,6 +195,33 @@
   {% assign next_event_display = display_next_event.summary %}
 {% endif %}
 
+{% comment %}
+  Longest single word in hero title — used to cap initial value size so long
+  unbreakable words (e.g. "ARCHITECTURE") fit horizontally without clipping,
+  since data-value-fit with max-height only constrains height.
+{% endcomment %}
+{% assign primary_max_word_len = 0 %}
+{% if primary_event_display != blank %}
+  {% assign _hero_words = primary_event_display | split: ' ' %}
+  {% for _hw in _hero_words %}
+    {% if _hw.size > primary_max_word_len %}
+      {% assign primary_max_word_len = _hw.size %}
+    {% endif %}
+  {% endfor %}
+{% endif %}
+{% assign hero_size_full = 'value--xxxlarge' %}
+{% assign hero_size_half_h = 'value--xxxlarge' %}
+{% assign hero_size_narrow = 'value--xxxlarge' %}
+{% if primary_event_display.size >= 45 %}
+  {% assign hero_size_full = 'value--base portrait:value--small lg:value--large lg:portrait:value--base' %}
+  {% assign hero_size_half_h = 'value--small portrait:value--xsmall lg:value--base lg:portrait:value--small' %}
+  {% assign hero_size_narrow = 'value--small portrait:value--xsmall lg:value--base lg:portrait:value--small' %}
+{% elsif primary_max_word_len >= 10 %}
+  {% assign hero_size_full = 'value--xlarge portrait:value--large lg:value--xxlarge lg:portrait:value--xlarge' %}
+  {% assign hero_size_half_h = 'value--large portrait:value--small lg:value--xlarge lg:portrait:value--base' %}
+  {% assign hero_size_narrow = 'value--base portrait:value--small lg:value--large lg:portrait:value--base' %}
+{% endif %}
+
 
 {% comment %}
   Smart time/date labels for the hero and NEXT panels.
