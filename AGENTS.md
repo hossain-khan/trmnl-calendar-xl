@@ -20,21 +20,24 @@ trmnl-calendar-xl/
 ├── .trmnlp.yml                   # Local dev config, mock custom_fields & sample merge variables
 ├── bin/trmnlp                    # Official CLI wrapper (local `trmnl_preview` gem or `trmnl/trmnlp` Docker image)
 ├── src/
-│   ├── settings.yml              # Plugin configuration (`strategy: plugin_merge`, `framework_version: latest`, `custom_fields`)
-│   ├── shared.liquid             # Shared Liquid setup, demo mode, NOW/NEXT/LATER derivation, and `{% template %}` partials
+│   ├── settings.yml              # Plugin configuration (`id: 261373`, `strategy: plugin_merge`, `framework_version: 3.4.7`, `custom_fields`)
+│   ├── shared.liquid             # Shared Liquid setup, demo mode, NOW/NEXT/LATER derivation, hero sizing, and `{% template %}` partials
 │   ├── full.liquid               # Full screen view (800×480 OG / 1040×780 X)
 │   ├── half_horizontal.liquid    # Half horizontal view (800×240 OG / 1020×380 X)
 │   ├── half_vertical.liquid      # Half vertical view (400×480 OG / 505×760 X)
 │   └── quadrant.liquid           # Quadrant view (400×240 OG / 505×380 X)
 ├── tests/
-│   └── plugin_spec.rb            # RSpec headless browser tests (`it_behaves_like 'a publishable recipe'`)
+│   ├── plugin_spec.rb            # RSpec headless browser tests (`it_behaves_like 'a publishable recipe'`, 239 examples)
+│   ├── LAYOUT_TESTS.md           # Auto-generated visual test gallery (OG, OG Color, TRMNL X, Kindle)
+│   └── images/                   # 192 committed scenario screenshots referenced by `LAYOUT_TESTS.md`
 ├── scripts/
+│   ├── generate-layout-tests-md.js # Builds `tests/LAYOUT_TESTS.md` and copies screenshots into `tests/images/`
 │   ├── render-previews.js        # Deterministic 16-image demo renderer (OG & X, Landscape & Portrait)
 │   ├── test-visual.js            # Pixel-diff visual regression suite against `assets/demo/`
 │   └── validate-json.js          # JSON payload validator
 └── assets/
     ├── icons/                    # Plugin icons
-    └── demo/                     # Sample JSON payloads and 16 rendered preview PNGs
+    └── demo/                     # Sample JSON payloads, 16 monochrome baselines, and 4 color demo PNGs
 ```
 
 ## 3. Calendar XL Architecture & Merge Rules
@@ -89,3 +92,4 @@ Generates `_build/*.png` and `_build/*.html` for quick local inspection (includi
 4. **Valid Framework Classes & Prefixes**: Verify element sizes at [Element Sizes](https://trmnl.com/framework/docs/3.4/element_sizes) (`title`/`label` stop at `xxlarge`; `description` starts at `base`; no `value--medium` or `title--medium` — use `--base`; no negative spacing like `-mt--2`).
 5. **Form Builder & Recipe Hygiene**: Use plural `trmnl.plugin_settings.custom_fields_values` (never `custom_field_values`), write select label/value pairs as unquoted YAML mappings, use `boolean` instead of Yes/No `select`, and include a non-Discord author contact in `author_bio`.
 6. **Data-First & Graceful Empty States**: Always guard against missing/empty data and display a clean fallback (`error_state` / `FREE`) when unconfigured or idle.
+7. **Overflow & Responsive Portrait Hygiene**: Add `w--full w--max-full w--min-0` to flex/grid containers and `data-value-fit` spans; step down initial `value--*` sizes in `src/shared.liquid` for long words/titles (since `data-value-fit-max-height` constrains height, not single-word width); use `md:portrait:*` and `lg:portrait:*` when overriding `md:*` / `lg:*`; and keep color accents (`bg--red`, `bg--yellow`) to semantic pills so monochrome contrast stays crisp.

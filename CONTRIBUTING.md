@@ -21,7 +21,7 @@ Open an issue with:
 
 ## Development Guidelines
 
-- Use TRMNL framework utilities before adding custom styling.
+- Use TRMNL Framework 3.4 utility classes only — no custom `<style>` blocks or inline `style="..."` attributes, and no emojis.
 - Keep shared logic in [src/shared.liquid](src/shared.liquid).
 - Preserve the Now / Next / Later hierarchy from [docs/PRD.md](docs/PRD.md).
 - Keep docs aligned with the current Merge-only architecture.
@@ -35,12 +35,21 @@ Open an issue with:
 
 ## Testing Expectations
 
-Before opening a pull request, validate:
+Before opening a pull request, run the full local validation suite:
 
-- Full, half horizontal, half vertical, and quadrant layouts
-- Empty and fallback states
-- Long event titles
-- Different device sizes in the TRMNL Markup Editor
+```bash
+./bin/trmnlp lint --format json
+./bin/trmnlp test --report report
+npm run layout:report
+npm test
+npm run build:color
+```
+
+This verifies:
+- All 36 official TRMNL lint rules (`src/settings.yml`, custom fields, Liquid syntax, Framework 3.4 classes)
+- Full, half horizontal, half vertical, and quadrant layouts across TRMNL OG (`og_png`), OG Color (`og_bwry`), TRMNL X (`v2`), and Kindle (`amazon_kindle_2024`) in landscape and portrait
+- All 7 data-variation scenarios (short titles, long titles, no upcoming events, free now, concurrent events, all-day events, 24h future events)
+- JSON/YAML validation and 16 pixel-diff visual regression checks against `assets/demo/`
 
 ## Documentation Expectations
 
