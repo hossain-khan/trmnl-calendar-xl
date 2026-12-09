@@ -106,6 +106,7 @@ const SCENARIO_META = {
 const DEVICE_LABELS = {
   amazon_kindle_2024: 'Kindle 2024 (sm)',
   og_png: 'TRMNL OG (md)',
+  og_bwry: 'TRMNL OG Color (og_bwry / color-4bwry)',
   v2: 'TRMNL X (lg)',
 };
 

@@ -22,11 +22,13 @@
   "scripts": {
     "serve": "./bin/trmnlp serve",
     "build": "./bin/trmnlp build --png",
+    "build:color": "./bin/trmnlp build --png --palette color-4bwry",
     "lint": "./bin/trmnlp lint",
     "validate": "npm run validate:json && npm run validate:yaml",
     "validate:json": "node scripts/validate-json.js",
     "validate:yaml": "yamllint -c .yamllint.yml src/settings.yml custom-fields.yml .trmnlp.yml",
     "render:demo": "node scripts/render-previews.js",
+    "layout:report": "node scripts/generate-layout-tests-md.js",
     "test:visual": "node scripts/test-visual.js",
     "test:trmnlp": "./bin/trmnlp test --report report",
     "test": "npm run validate && npm run test:visual",

@@ -57,18 +57,20 @@ Runs all 36 official TRMNL lint checks against `src/settings.yml`, custom field 
 ### Step 2: Headless Browser & Publishable Recipe Tests (`trmnlp test`)
 ```bash
 ./bin/trmnlp test --report report
+npm run layout:report
 ```
-Renders all 4 layouts in headless Firefox via Selenium WebDriver, runs `tests/plugin_spec.rb` (`it_behaves_like 'a publishable recipe'`, `have_no_overflow`, `have_no_problems`, `have_no_cut_text`, dark mode, portrait, TRMNL OG & X, and connected `calendar_source` / `demo_mode` states), and writes `report/index.html` and `report/og-vs-x*.png`.
+Renders all 4 layouts in headless Firefox via Selenium WebDriver, runs `tests/plugin_spec.rb` (`it_behaves_like 'a publishable recipe'`, `have_no_overflow`, `have_no_problems`, `have_no_cut_text`, dark mode, portrait, TRMNL OG `og_png`, TRMNL OG Color `og_bwry`, TRMNL X `v2`, and 7 data-variation scenarios), writes `report/index.html`, and refreshes `tests/LAYOUT_TESTS.md` + `tests/images/`.
 
 ### Step 3: Demo Previews & Visual Regression (`npm test` / `npm run render:demo`)
 1. Run `npm test` (`npm run validate && npm run test:visual`) to validate JSON/YAML and diff all 16 rendered layouts (TRMNL OG Landscape/Portrait + TRMNL X Landscape/Portrait × 4 layouts) against the baselines in `assets/demo/`.
 2. If layout changes are intentional and visual diffs are expected, run `npm run render:demo` (`scripts/render-previews.js`) to regenerate all 16 preview PNGs in `assets/demo/`, visually inspect the updated images, and re-run `npm test` before committing.
 
-### Step 4: Build Screenshots (`trmnlp build --png`)
+### Step 4: Build Screenshots (`trmnlp build --png` / `npm run build:color`)
 ```bash
 ./bin/trmnlp build --png
+npm run build:color
 ```
-Generates `_build/*.png` and `_build/*.html` for quick local inspection.
+Generates `_build/*.png` and `_build/*.html` for quick local inspection (including `color-4bwry` 4-color ePaper rendering via `npm run build:color`).
 
 ### Step 5: Push to TRMNL Recipe Master (`trmnlp push`)
 `src/settings.yml` is linked to the Calendar XL recipe master (`id: 261373`). **Only push when the user explicitly asks to publish/push**, and only after Steps 1–3 pass:

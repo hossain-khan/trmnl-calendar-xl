@@ -290,7 +290,7 @@ RSpec.describe 'Calendar XL' do
     end
 
     %w[short_titles long_titles no_upcoming_events free_now_upcoming concurrent_events all_day_events twenty_four_hour_future].each do |scenario_name|
-      %w[og_png v2].each do |device|
+      %w[og_png og_bwry v2].each do |device|
         %w[landscape portrait].each do |orientation|
           %w[full half_horizontal half_vertical quadrant].each do |view|
             it "renders [#{scenario_name}] on #{device} (#{orientation}, #{view})" do
