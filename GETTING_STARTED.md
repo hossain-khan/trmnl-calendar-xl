@@ -6,54 +6,48 @@ Calendar XL renders entirely from TRMNL Plugin Merge data supplied by a native c
 
 Create or connect a native TRMNL calendar source such as Google Calendar. Confirm that it produces the fields shown in [assets/demo/trmnl-plugin-data-calendar.json](assets/demo/trmnl-plugin-data-calendar.json).
 
-## 2. Merge That Plugin Into Calendar XL
+## 2. Select the Calendar Source in Plugin Settings
 
-In TRMNL, configure Calendar XL to receive the native calendar plugin through Plugin Merge. The merged payload will appear under a namespaced root such as `google_calendar_29713`.
+Add your native **Google Calendar** plugin to a playlist (you can hide it to save a screen slot so TRMNL keeps refreshing it), then open Calendar XL's plugin settings and choose that Google Calendar instance from the **Calendar Source** dropdown. The merged payload is resolved automatically via `calendar_source` (`plugin_instance_select`) — no manual merge namespace edit is required in the templates.
 
-The current layouts are written against a single merge namespace and do not auto-discover it.
+## 3. Configure the Optional UI Fields
 
-## 3. Select the Calendar Source in Plugin Settings
-
-Open the Calendar XL plugin settings and choose your Google Calendar instance from the **Calendar Source** dropdown. The merged payload is resolved automatically — no manual namespace update is required in the template files.
-
-## 4. Configure the Optional UI Fields
-
-The current implementation uses these plugin fields from [custom-fields.yml](custom-fields.yml):
+Calendar XL defines its settings in [src/settings.yml](src/settings.yml):
 
 - **Calendar Source** — select your Google Calendar plugin instance from the dropdown
-- **Capitalize Event Text** — optional; displays event names in ALL CAPS (enabled by default)
+- **Capitalize Event Text** — optional; displays event names in ALL CAPS (`false` default in schema; capitalized unless explicitly `"false"`)
+- **Show All-Day Events** — optional; displays active all-day events (trips, holidays, birthdays) in a dedicated `ALL DAY EVENTS` section instead of extra LATER items
 - **Demo Mode** — optional; shows synthetic sample events to protect personal data in public previews (enabled by default — turn off once your calendar is connected)
 
 Time format and event formatting come from the merged calendar payload.
 
-## 5. Load the Demo Merge Payload
+## 4. Local Preview & Automated Verification (`trmnlp`)
 
-Use [assets/demo/trmnl-plugin-merge-snapshot.json](assets/demo/trmnl-plugin-merge-snapshot.json) in the TRMNL Markup Editor when validating layout behavior.
+Use the bundled `./bin/trmnlp` CLI wrapper (Docker or local `trmnl_preview` gem) to develop and test locally:
 
-If you want to inspect the raw calendar data without the merge wrapper, use [assets/demo/trmnl-plugin-data-calendar.json](assets/demo/trmnl-plugin-data-calendar.json).
+```bash
+./bin/trmnlp serve                 # Live local preview server
+./bin/trmnlp lint --format json    # Official 36-rule TRMNL static linter
+./bin/trmnlp test --report report  # Headless Firefox suite (239 examples: OG, OG Color, TRMNL X, Kindle)
+npm run layout:report              # Refresh tests/LAYOUT_TESTS.md + tests/images/
+npm run build:color                # Render 4-color ePaper (color-4bwry) PNGs in _build/
+npm test                           # JSON/YAML validation + 16 visual regression checks
+```
 
-## 6. Verify Each Layout
+Use [assets/demo/trmnl-plugin-merge-snapshot.json](assets/demo/trmnl-plugin-merge-snapshot.json) if you also test manually in the TRMNL Markup Editor (or [assets/demo/trmnl-plugin-data-calendar.json](assets/demo/trmnl-plugin-data-calendar.json) for the raw unwrapped calendar payload).
 
-Test each template against the PRD:
+## 5. Verify Each Layout
 
-- [src/full.liquid](src/full.liquid): NOW dominates, NEXT and LATER support.
+Each view template in `src/` follows the hierarchy in [docs/PRD.md](docs/PRD.md):
+
+- [src/full.liquid](src/full.liquid): NOW dominates (red badge on color ePaper), NEXT (yellow badge) and LATER / ALL DAY EVENTS support.
 - [src/half_horizontal.liquid](src/half_horizontal.liquid): hero on left, NEXT panel on right.
 - [src/half_vertical.liquid](src/half_vertical.liquid): hero on top, NEXT panel below.
 - [src/quadrant.liquid](src/quadrant.liquid): single full-height NOW/NEXT hero.
 
-## 7. Check Edge Cases
+## 6. Refresh Expectations
 
-Validate these cases before publishing:
-
-- No current event shows `FREE`
-- No next timed event shows a clear fallback
-- Long titles clamp without breaking layout
-- All-day events stay out of NOW and NEXT
-- Back-to-back meetings switch NOW and NEXT cleanly at minute boundaries
-
-## 8. Refresh Expectations
-
-The plugin refreshes every minute. Calendar XL derives its state at render time from the merged event list, so NOW and NEXT transition based on the current device render time plus the merged event timestamps.
+Calendar XL defaults to a **15-minute** refresh interval (`refresh_interval: 15` in [src/settings.yml](src/settings.yml)) and derives NOW, NEXT, and LATER at render time from the merged event list. Keep your source Google Calendar plugin active (or hidden) in a playlist so TRMNL refreshes its data regularly.
 
 ## Framework Classes Reference
 
@@ -72,7 +66,7 @@ The plugin refreshes every minute. Calendar XL derives its state at render time 
 ### Typography
 ```liquid
 <span class="value value--large md:value--xlarge">42</span>
-<span class="title title--medium md:title--large">Heading</span>
+<span class="title title--base md:title--large">Heading</span>
 <span class="label">Label</span>
 <span class="description">Description text</span>
 ```
@@ -100,24 +94,21 @@ portrait:
 ## Troubleshooting
 
 **Templates not rendering?**
-- Check for syntax errors such as unmatched tags or quotes.
-- Verify the merge namespace in the template matches your actual merged payload.
+- Run `./bin/trmnlp lint --format json` to catch Liquid syntax errors or invalid Framework 3.4 classes.
+- Confirm `demo_mode` is turned off once your Google Calendar is connected, and that your Google Calendar instance is selected in **Calendar Source**.
 - Test with [assets/demo/trmnl-plugin-merge-snapshot.json](assets/demo/trmnl-plugin-merge-snapshot.json) before debugging live data.
 
 **Layout breaks on some devices?**
-- Test on all device sizes in markup editor
-- Use responsive classes: `sm:`, `md:`, `lg:`
-- Avoid fixed widths - use `flex: 1` or percentages
+- Run `./bin/trmnlp test --report report` and inspect [tests/LAYOUT_TESTS.md](tests/LAYOUT_TESTS.md) across OG, OG Color, TRMNL X, and Kindle in both orientations.
+- Pair `w--full w--max-full w--min-0` on flex/grid containers and use `md:portrait:*` / `lg:portrait:*` when overriding `md:*` / `lg:*`.
 
 **Data not displaying?**
-- Confirm the merged node exists and contains an `events` array.
-- Check that the layout files all point to the same plugin merge namespace.
-- Verify your native calendar plugin exposes `start_full`, `end_full`, `start`, and `end`.
+- Confirm your Google Calendar plugin is added to a playlist (can be hidden) and selected in **Calendar Source**.
+- Verify the merged calendar payload exposes `events` with `start_full`, `end_full`, `start`, and `end`.
 
 **Text overflowing?**
-- Use `data-clamp="2"` to limit lines
-- Set `max-width` on containers
-- Use `truncate` filter for single lines
+- Use `data-clamp="2"` on secondary cards and `data-value-fit="true"` on hero values.
+- Step down initial `value--*` sizes in `src/shared.liquid` for long words or titles (`primary_max_word_len`).
 
 ## Need Help?
 

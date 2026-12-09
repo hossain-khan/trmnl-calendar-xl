@@ -63,11 +63,12 @@ From the merged calendar node:
 - `time_format`
 - `event_layout`
 
-From plugin custom fields:
+From plugin custom fields ([src/settings.yml](../src/settings.yml)):
 
-- `calendar_source` — resolves to the merged calendar node
-- `capitalize_text` — optional boolean; ALL CAPS event names (default on)
-- `demo_mode` — optional boolean; synthetic sample events for previews (default on)
+- `calendar_source` — resolves to the merged Google Calendar node (`plugin_instance_select`)
+- `capitalize_text` — optional boolean; ALL CAPS event names
+- `show_all_day_events` — optional boolean; replaces LATER with active `ALL DAY EVENTS` when enabled
+- `demo_mode` — optional boolean; synthetic sample events for previews (default `true`)
 
 ## Derivation Logic
 
@@ -83,9 +84,11 @@ Each layout follows the same flow via `shared.liquid`:
 
 - `current_event` — first non-all-day event where `start_full <= now < end_full`.
 - `next_event` — first non-all-day event where `start_full > now`.
-- LATER — future events after now, excluding `next_event`.
-- All-day events are excluded from NOW and NEXT; they may appear in LATER.
-- When no current event exists, `next_event` is promoted into the hero (NOW slot shows FREE).
+- LATER — future timed events after now, excluding `primary_event` and `display_next_event`.
+- All-day events are excluded from NOW, NEXT, and timed LATER; when `show_all_day_events` is `"true"` and active all-day events exist (`end_full > now`), the LATER panel renders an `ALL DAY EVENTS` section instead.
+- When no current event exists, `next_event` is promoted into the hero (or the hero shows `FREE` if no timed events remain).
+- Hero sizing (`hero_size_full`, `hero_size_half_h`, `hero_size_narrow`) steps down initial `value--*` classes in `src/shared.liquid` when `primary_event_display.size >= 45` or `primary_max_word_len >= 10` so long titles and unbreakable words never clip horizontally or vertically.
+- Semantic color accents via `section_label` (`accent: 'red'` for active `NOW`, `accent: 'yellow'` for `NEXT`, `ALL DAY EVENTS`, and promoted `NEXT`/`FREE`) render vividly on 4-color ePaper (`og_bwry` / `color-4bwry`) while preserving crisp contrast on monochrome TRMNL OG and TRMNL X.
 
 ## Smart Time Labels
 
@@ -135,8 +138,8 @@ These are computed in `shared.liquid` as `primary_event_time_label` and `next_ev
 
 ## Testing Guidance
 
-- Use the namespaced snapshot when testing layout rendering in the TRMNL Markup Editor.
-- Test both active-event and free-time scenarios.
-- Verify all-day events do not appear as NOW or NEXT.
-- Check long summaries clamp cleanly in each layout size.
-- Test portrait and landscape orientations on lg devices.
+- Run `./bin/trmnlp lint --format json` to verify all 36 official TRMNL lint checks against Framework `3.4.7`.
+- Run `./bin/trmnlp test --report report` to execute all 239 RSpec headless Firefox tests across TRMNL OG (`og_png`), OG Color (`og_bwry`), TRMNL X (`v2`), and Kindle (`amazon_kindle_2024`) in both orientations and all 7 data-variation scenarios.
+- Run `npm run layout:report` to refresh [tests/LAYOUT_TESTS.md](../tests/LAYOUT_TESTS.md) and `tests/images/`.
+- Run `npm test` to validate JSON/YAML and run the 16 pixel-diff visual regression checks against `assets/demo/`.
+- Run `npm run build:color` to inspect 4-color ePaper (`color-4bwry`) renders in `_build/`.
