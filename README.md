@@ -14,11 +14,23 @@ Install the 📆 [Calendar XL recipe](https://trmnl.com/recipes/261373) from the
 
 ## 🖥️ Layout Demo
 
+### Monochrome (TRMNL OG & X)
+
 | Full | Half Horizontal |
 |:---:|:---:|
 | ![Full layout](assets/demo/preview-full.png) | ![Half Horizontal layout](assets/demo/preview-half-horizontal.png) |
 | **Half Vertical** | **Quadrant** |
 | ![Half Vertical layout](assets/demo/preview-half-vertical.png) | ![Quadrant layout](assets/demo/preview-quadrant.png) |
+
+### 4-Color ePaper (`color-4bwry` / `og_bwry`)
+
+| Full | Half Horizontal |
+|:---:|:---:|
+| ![Full color layout](assets/demo/preview-color-full.png) | ![Half Horizontal color layout](assets/demo/preview-color-half-horizontal.png) |
+| **Half Vertical** | **Quadrant** |
+| ![Half Vertical color layout](assets/demo/preview-color-half-vertical.png) | ![Quadrant color layout](assets/demo/preview-color-quadrant.png) |
+
+> 📸 See all 192 verified previews across TRMNL OG, OG Color, TRMNL X, Kindle, landscape/portrait orientations, and data edge cases in [tests/LAYOUT_TESTS.md](tests/LAYOUT_TESTS.md).
 
 ## 🎛️ Plugin Settings
 
@@ -26,6 +38,7 @@ Install the 📆 [Calendar XL recipe](https://trmnl.com/recipes/261373) from the
 |---|---|
 | **Calendar Source** | Pick your Google Calendar plugin instance from the dropdown |
 | **Capitalize Event Text** | Show event names in ALL CAPS (on by default) |
+| **Show All-Day Events** | Show active all-day events (trips, holidays, birthdays) instead of extra LATER items |
 | **Demo Mode** | Shows sample events to protect your data in previews (turn off once connected) |
 
 ## ⚠️ Known Constraints
