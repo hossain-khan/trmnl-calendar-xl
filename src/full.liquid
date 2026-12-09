@@ -12,7 +12,9 @@
     {% assign hero_meta = primary_event_time_label %}
     <div class="bg--black rounded--large p--2 flex flex--col gap--small h--[60cqh] w--full w--max-full w--min-0">
 
-      {% render "section_label", text: primary_label, meta: hero_meta, inverted: true %}
+      {% assign hero_accent = 'red' %}
+      {% if primary_label != 'NOW' or primary_event == blank %}{% assign hero_accent = 'yellow' %}{% endif %}
+      {% render "section_label", text: primary_label, meta: hero_meta, inverted: true, accent: hero_accent %}
 
       {% if primary_event != blank %}
       <span class="value {{ hero_size_full }} text--white text--center w--full w--max-full w--min-0 block lg:hidden"
@@ -40,7 +42,7 @@
       {% comment %} --- NEXT panel --- {% endcomment %}
       <div class="outline rounded--large p--2 flex flex--col gap--small w--min-0">
 
-        {% render "section_label", text: "NEXT", inverted: true %}
+        {% render "section_label", text: "NEXT", inverted: true, accent: "yellow" %}
 
         {% if display_next_event != blank %}
         <div class="value text--center value--small md:value--base md:portrait:value--small lg:value--large lg:portrait:value--base w--full w--max-full" data-clamp="2">{{ next_event_display }}</div>
@@ -56,9 +58,9 @@
       <div class="outline rounded--large p--2 flex flex--col gap--small w--min-0">
 
         {% if should_show_all_day %}
-        {% render "section_label", text: "ALL DAY EVENTS", inverted: true %}
+        {% render "section_label", text: "ALL DAY EVENTS", inverted: false, accent: "yellow" %}
         {% else %}
-        {% render "section_label", text: "LATER", inverted: true %}
+        {% render "section_label", text: "LATER", inverted: false %}
         {% endif %}
 
         <div class="flex flex--col gap--xsmall lg:gap--small">
